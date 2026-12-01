@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalia Weber, Energy Security</title>
+<meta name="description" content="Dr. Natalia Weber — energy security consulting at the intersection of climate and power systems. Vienna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, precise, scientific; a researcher who consults, not a sales page.
+IDEA: a plate from a hydro-climate paper — the page reads like Figure 1 plus its discussion.
+PICTURE: seasonal river inflow today vs. a warmer world against demand; the shortfall is the security gap.
+COLOUR and TYPE: white paper, ink, prussian blue for water and energy, carmine for heat. Literata + Instrument Sans.
+LAYOUT: name and thesis across the top, the figure full width, then services, the tool, record, papers, contact.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#5a6170,#9aa3b2);
+--rule:light-dark(#dfe3ea,#262c36);--blue:light-dark(#0b4f8a,#6fa8dc);--red:light-dark(#c1121f,#ff6b6b);
+--blueField:light-dark(#0b4f8a,#0d2b47);--onField:#f3f6fa;--tint:light-dark(#f3f7fb,#151a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.mute{color:var(--mute)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-family:Literata,serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links a{color:var(--ink);text-decoration:none;padding:8px 0}
+nav .links a:hover{color:var(--blue)}
+@media(max-width:700px){nav .links{gap:14px;font-size:14px}}
+
+/* hero */
+.hero{padding-bottom:0}
+.lede{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.who{font-size:16px;color:var(--mute);margin-bottom:14px}
+.lede p{font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:3px;font-weight:600;text-decoration:none;border:1.5px solid var(--blue)}
+.btn.solid{background:var(--blue);color:var(--bg)}
+.btn.line{color:var(--blue)}
+.plate{margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--ink);padding-top:14px}
+.fig{position:relative;height:clamp(300px,38vw,430px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:14px;color:var(--mute);padding:12px 0 0;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.cap b{color:var(--ink);font-weight:600}
+.key{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:22px;height:0;border-top:2.5px solid}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.2s .4s ease-out forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(max-width:820px){.lede{grid-template-columns:1fr;align-items:start}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
+.svc article{padding:22px 0 18px;border-top:1px solid var(--rule)}
+.svc h3{margin-bottom:8px;display:flex;gap:12px;align-items:baseline}
+.svc h3 svg{flex:none;transform:translateY(3px)}
+.svc p{color:var(--mute);margin:0}
+@media(max-width:700px){.svc{grid-template-columns:1fr}}
+
+/* notes */
+.notes .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:28px}
+.notes .head h2{margin:0}
+.notes .head p{margin:0;color:var(--mute)}
+.nl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.note{border-top:3px solid var(--c);padding-top:16px}
+.note .topic{font-size:14px;font-weight:600;color:var(--c);margin-bottom:8px}
+.note h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:10px}
+.note p{color:var(--mute)}
+.note ul{margin:0 0 14px;padding-left:18px;color:var(--mute)}
+.note .st{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.nl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nl,.notes .head{grid-template-columns:1fr}}
+
+/* tool */
+.tool{background:var(--blueField);color:var(--onField)}
+.tool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tool h2{margin-bottom:16px}
+.tool a{color:var(--onField)}
+.status{display:inline-block;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:4px 12px;margin-bottom:18px}
+.tool ul{margin:0 0 20px;padding-left:20px}
+.tool li{margin-bottom:6px}
+.stripes{display:flex;height:clamp(140px,18vw,220px);border-radius:2px;overflow:hidden}
+.stripes span{flex:1}
+.tool small{display:block;margin-top:10px;font-size:13px;opacity:.75}
+@media(max-width:820px){.tool .wrap{grid-template-columns:1fr}}
+
+/* record */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.tl .yr{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:3px}
+.tl h3{font-size:19px}
+.tl .org{color:var(--blue);font-weight:500;margin:2px 0 8px}
+.tl ul{margin:0;padding-left:18px;color:var(--mute)}
+.tl ul li{display:list-item;border:0;padding:0 0 4px}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:4px}}
+.side h3{font-size:19px;margin:0 0 10px}
+.side section{padding:18px 0;border-top:1px solid var(--rule)}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{padding:3px 0}
+.side .k{color:var(--mute)}
+.lang{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0}
+.lang .bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.lang .bar i{display:block;height:100%;background:var(--blue)}
+.lang .lv{text-align:right;font-size:14px;color:var(--mute)}
+
+/* papers */
+.papers{background:var(--tint)}
+.pub{list-style:none;margin:0;padding:0}
+.pub li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.pub .y{font-family:Literata,serif;font-size:22px;font-weight:500;color:var(--red);line-height:1.2}
+.pub .t{font-family:Literata,serif;font-size:18.5px;line-height:1.35;font-weight:500}
+.pub .m{color:var(--mute);font-size:15px;margin-top:4px}
+.pub .m a{font-weight:500}
+@media(max-width:520px){.pub li{grid-template-columns:1fr;gap:2px}}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact p{font-size:18px}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.ch .k{color:var(--mute)}
+.ch a{overflow-wrap:anywhere}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+footer{border-top:1.5px solid var(--ink);padding:18px max(5vw,16px) 32px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Natalia Weber</a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#notes">Notes</a>
+      <a href="#tool">Tool</a>
+      <a href="#experience">Experience</a>
+      <a href="#papers">Papers</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lede">
+      <div>
+        <div class="who">Dr. Natalia de Assis Brasil Weber, energy engineer in Vienna</div>
+        <h1>Energy security in a changing climate</h1>
+      </div>
+      <div>
+        <p>I help utilities, investors and public institutions understand how a warming climate changes what power systems can deliver, and what that means for generation, prices and security of supply.</p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:weber.nati@gmail.com">Email me</a>
+          <a class="btn line" href="https://www.linkedin.com/in/natalia-ab-weber/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="plate" style="margin-left:0;margin-right:0">
+      <div class="fig" id="fig" role="img" aria-label="Schematic: seasonal river inflow peaks earlier and lower in a warmer climate while demand rises in summer, opening a gap between supply and demand."><svg id="s"></svg></div>
+      <figcaption class="cap">
+        <span><b>Fig. 1</b> What I work on, in one picture. Schematic, not data.</span>
+        <span class="key"><i style="border-color:var(--blue)"></i>Inflow today</span>
+        <span class="key"><i style="border-color:var(--red)"></i>Inflow at +3 °C</span>
+        <span class="key"><i style="border-color:var(--ink);border-top-style:dashed"></i>Demand</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h">How I can help</h2>
+    <div class="svc">
+      <article>
+        <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12 C6 2,10 2,13 8 S19 14,21 4" fill="none" stroke="var(--red)" stroke-width="2"/></svg>Climate-adjusted generation and price risk</h3>
+        <p>How warming shifts hydro inflows, wind and solar yields, thermal plant output and demand, and what that does to an asset's production and to wholesale power prices.</p>
+      </article>
+      <article>
+        <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="9" width="4" height="6" fill="var(--blue)"/><rect x="7" y="5" width="4" height="10" fill="var(--blue)"/><rect x="13" y="2" width="4" height="13" fill="var(--blue)"/></svg>Energy system and scenario modelling</h3>
+        <p>National and regional models for long-term planning, storage and security-of-supply questions, using open energy system frameworks such as MESSAGEix, PyPSA and Balmorel, and grounded in power market experience across Central, South East and Eastern Europe.</p>
+      </article>
+      <article>
+        <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M11 1 L21 15 H1 Z" fill="none" stroke="var(--red)" stroke-width="2"/></svg>Climate risk for reporting and due diligence</h3>
+        <p>Physical climate scenarios turned into inputs a board, auditor or investor can use, including for CSRD and ESRS E1 disclosure.</p>
+      </article>
+      <article>
+        <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="6" cy="8" r="4" fill="var(--blue)"/><circle cx="16" cy="8" r="4" fill="none" stroke="var(--blue)" stroke-width="2"/></svg>Training and capacity building</h3>
+        <p>Hands-on modelling courses for national experts and institutions, university teaching, and workshops that leave a team able to run the analysis themselves.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band notes" id="notes" aria-labelledby="notes-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="notes-h">Notes</h2>
+      <p>Short, practical pieces on climate, power prices and the methods behind the analysis. New notes are announced on <a href="https://www.linkedin.com/in/natalia-ab-weber/">LinkedIn</a>.</p>
+    </div>
+    <div class="nl">
+      <article class="note" style="--c:var(--red)">
+        <div class="topic">Climate and power prices</div>
+        <h3>How a warmer climate shows up in electricity prices</h3>
+        <p>The physical channels that move wholesale prices, and which ones matter most for each kind of market:</p>
+        <ul>
+          <li>Drier summers and earlier snowmelt for hydropower</li>
+          <li>Warm rivers limiting thermal and nuclear plant cooling</li>
+          <li>Shifts in wind and solar yields</li>
+          <li>Heatwaves pushing up demand for cooling</li>
+        </ul>
+        <div class="st">Coming soon</div>
+      </article>
+      <article class="note" style="--c:var(--blue)">
+        <div class="topic">AI and methods</div>
+        <h3>Using AI to support energy security analysis</h3>
+        <p>Where AI tools save real time in this work, and where they still need an expert's check:</p>
+        <ul>
+          <li>Processing climate and grid data at scale</li>
+          <li>Writing and reviewing modelling scripts</li>
+          <li>Scanning literature and regulation</li>
+          <li>Checks that keep results trustworthy</li>
+        </ul>
+        <div class="st">Coming soon</div>
+      </article>
+      <article class="note" style="--c:var(--ink)">
+        <div class="topic">Storage</div>
+        <h3>Batteries and long-duration storage for a secure system</h3>
+        <p>What each kind of storage can and cannot do as climate and the power mix change:</p>
+        <ul>
+          <li>Batteries for daily balancing and price spikes</li>
+          <li>Long-duration and seasonal storage for dry years and winter gaps</li>
+          <li>How a changing climate shifts the value of storage</li>
+          <li>What markets and regulation need to reward it</li>
+        </ul>
+        <div class="st">Coming soon</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band tool" id="tool" aria-labelledby="tool-h">
+  <div class="wrap">
+    <div>
+      <span class="status">In development</span>
+      <h2 id="tool-h">An open tool for climate impacts on renewable assets</h2>
+      <p>A free web platform to simulate how a standard wind or solar asset performs under future climate scenarios, using open CORDEX regional climate data. Europe first.</p>
+      <ul>
+        <li>Pick a location and asset type</li>
+        <li>Compare today's climate with warmer futures</li>
+        <li>Download the profiles for your own models</li>
+      </ul>
+      <p>Follow progress on <a href="https://github.com/natiweber">GitHub</a>, or <a href="mailto:weber.nati@gmail.com">email me</a> to test an early version.</p>
+    </div>
+    <div>
+      <div class="stripes" id="stripes" aria-hidden="true"></div>
+      <small>Illustration: a warming sequence from cool to hot years.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <h2 id="exp-h">Experience</h2>
+    <div class="cols">
+      <ol class="tl">
+        <li><div class="yr">2026</div><div>
+          <h3>Energy Market Consultant and Deputy PM</h3>
+          <div class="org">AFRY Management Consulting, Vienna</div>
+          <ul>
+            <li>Power market modelling (BID3) and quarterly market reporting for Central and South East Europe</li>
+            <li>Deputy coordinator of a seven-country South East Europe delivery for an international infrastructure investor</li>
+            <li>Built ERA5-based wind, hydro and demand profiles for market models in the Caucasus and Central Asia</li>
+          </ul></div></li>
+        <li><div class="yr">2025</div><div>
+          <h3>Energy Modelling Consultant</h3>
+          <div class="org">OSCE, freelance</div>
+          <ul>
+            <li>National energy system models in MESSAGEix that bring climate impacts into long-term planning, including for Moldova</li>
+            <li>Estimated the financial impact of higher temperatures on thermal power plants with PyPSA</li>
+            <li>Trained national experts to use and extend the models</li>
+          </ul></div></li>
+        <li><div class="yr">2025 – now</div><div>
+          <h3>Lecturer, Designing the Sustainable City</h3>
+          <div class="org">IES Abroad Vienna</div>
+          <ul><li>University course on urban energy, housing and mobility, built around site visits across Vienna</li></ul></div></li>
+        <li><div class="yr">2023 – 2025</div><div>
+          <h3>Project Manager</h3>
+          <div class="org">Global Women's Network for the Energy Transition (GWNET)</div>
+          <ul><li>Ran mentor training courses and mentoring programmes for women in energy</li></ul></div></li>
+        <li><div class="yr">During doctorate</div><div>
+          <h3>Junior Researcher</h3>
+          <div class="org">AIT Austrian Institute of Technology</div>
+          <ul><li>Decarbonisation scenarios for renewable energy communities in the EU LocalRES project, modelled in Balmorel</li><li>Business models for the financial resilience of energy communities, including the island of Kökar</li></ul></div></li>
+        <li><div class="yr">2018 – 2023</div><div>
+          <h3>Doctoral research</h3>
+          <div class="org">UFRGS, Brazil, with IIASA, Austria</div>
+          <ul><li>Linked regional climate model simulations to a power system model to test how seasonal pumped hydro storage helps Brazil adapt</li></ul></div></li>
+        <li><div class="yr">Earlier</div><div>
+          <h3>Energy efficiency and research roles</h3>
+          <div class="org">Mitsidi and EDP, Brazil</div></div></li>
+      </ol>
+
+      <aside class="side">
+        <section style="border-top:0;padding-top:0">
+          <h3>Education</h3>
+          <ul>
+            <li>Doctorate, Energy Engineering <span class="k">UFRGS, 2023</span></li>
+            <li>Young Scientists Summer Program <span class="k">IIASA, 2021</span></li>
+            <li>MSc, Energy Planning <span class="k">USP, 2017</span></li>
+            <li>BSc, Energy Engineering <span class="k">UERGS, 2014</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tools and data</h3>
+          <p style="margin:0">MESSAGEix, PyPSA, Balmorel, Python, R, GIS, ERA5 and CORDEX climate data, ENTSO-E</p>
+        </section>
+        <section>
+          <h3>Languages</h3>
+          <div id="langs"></div>
+        </section>
+        <section>
+          <h3>Community</h3>
+          <ul>
+            <li>Co-host, People, Planet, Pint Vienna <span class="k">2026 – now</span></li>
+            <li>Task leader and gender equality coordinator, COST Action CA21104 on sustainable hydropower <span class="k">2024 – 2026</span></li>
+            <li>Young Energy Professional, World Energy Council Austria <span class="k">2023 – 2025</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band papers" id="papers" aria-labelledby="pap-h">
+  <div class="wrap">
+    <h2 id="pap-h">Selected papers</h2>
+    <ol class="pub" id="pubs"></ol>
+    <p style="margin-top:22px">Full list on <a href="https://orcid.org/0000-0002-3285-8824">ORCID</a>.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="con-h">
+  <div class="wrap">
+    <div>
+      <h2 id="con-h">Let's talk about your question</h2>
+      <p>If climate is starting to show up in your power prices, your generation forecasts or your reporting, send me a short note about the problem. I work from Vienna, remotely across Europe, and in person when a project needs it.</p>
+      <a class="btn solid" href="mailto:weber.nati@gmail.com">Email me</a>
+    </div>
+    <ul class="ch">
+      <li><span class="k">Email</span><a href="mailto:weber.nati@gmail.com">weber.nati@gmail.com</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/natalia-ab-weber/">linkedin.com/in/natalia-ab-weber</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/natiweber">github.com/natiweber</a></li>
+      <li><span class="k">ORCID</span><a href="https://orcid.org/0000-0002-3285-8824">0000-0002-3285-8824</a></li>
+      <li><span class="k">Based in</span><span>Vienna, Austria</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Natalia Weber, energy security consulting</span><span>Vienna, 2026</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const pubs=[
+ {y:2024,t:"Seasonal pumped hydropower storage role in responding to climate change impacts on the Brazilian electrical sector",m:"Weber, Hunt, Zakeri et al. Journal of Energy Storage 87, 111249. Open access.",u:"https://doi.org/10.1016/j.est.2024.111249",l:"Read the paper"},
+ {y:2023,t:"Decarbonization scenarios assessment under local renewable energy communities: Kökar Island",m:"International Conference on the European Energy Market (EEM), IEEE.",u:"",l:""},
+ {y:2021,t:"Long-term energy storage assessment to adapt to climate change: study case of Brazil",m:"IIASA Young Scientists Summer Program report.",u:"https://pure.iiasa.ac.at/17483",l:"Read the report"},
+ {y:"In press",t:"Deep seawater cooling and desalination",m:"Sustainable Cities and Society.",u:"",l:""}
+];
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><div class="y">${esc(p.y)}</div><div><div class="t">${esc(p.t)}</div><div class="m">${esc(p.m)}${p.u?` <a href="${esc(p.u)}">${esc(p.l)}</a>`:''}</div></div></li>`).join('');
+
+const langs=[["Portuguese","Native",100],["English","C2",95],["German","B1",55],["Spanish","Basic",30]];
+document.getElementById('langs').innerHTML=langs.map(([n,l,w])=>`<div class="lang"><span>${n}</span><span class="bar"><i style="width:${w}%"></i></span><span class="lv">${l}</span></div>`).join('');
+
+/* warming stripes, cool blue to hot red */
+const st=document.getElementById('stripes');
+const N=40,cols=['#08306b','#2171b5','#6baed6','#c6dbef','#fcbba1','#fb6a4a','#cb181d','#67000d'];
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+let html='';for(let i=0;i<N;i++){const x=i/(N-1)+(Math.sin(i*2.7)*.06);const v=Math.min(.999,Math.max(0,x))*(cols.length-1);const k=Math.floor(v);html+=`<span style="background:${mix(cols[k],cols[k+1],v-k)}"></span>`}
+st.innerHTML=html;
+
+/* Fig. 1 */
+const s=document.getElementById('s');
+const g=(t,m,w)=>Math.exp(-((t-m)**2)/w);
+const today=t=>.36+.42*g(t,5,4.2)+.04*g(t,0,3);
+const warm=t=>.33+.3*g(t,3.7,3.4)+.06*g(t,0,3)-.05*g(t,8.2,3);
+const demand=t=>.5+.1*Math.cos(2*Math.PI*t/12)+.1*g(t,7.2,1.6);
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,L=narrow?8:44,R=narrow?8:24,T=20,B=34;
+  const x=t=>L+(W-L-R)*t/12,y=v=>T+(H-T-B)*(1-v/.9);
+  const path=f=>{let d='';for(let i=0;i<=120;i++){const t=i/10;d+=(i?'L':'M')+x(t).toFixed(1)+' '+y(f(t)).toFixed(1)}return d};
+  /* gap area where warm < demand */
+  let gap='';let on=false,seg=[];const segs=[];
+  for(let i=0;i<=240;i++){const t=i*12/240;const below=warm(t)<demand(t);if(below){seg.push(t)}else if(seg.length){segs.push(seg);seg=[]}}
+  if(seg.length)segs.push(seg);
+  segs.forEach(sg=>{let d='M'+x(sg[0])+' '+y(demand(sg[0]));sg.forEach(t=>d+='L'+x(t).toFixed(1)+' '+y(demand(t)).toFixed(1));sg.slice().reverse().forEach(t=>d+='L'+x(t).toFixed(1)+' '+y(warm(t)).toFixed(1));gap+=`<path d="${d}Z" fill="var(--red)" opacity=".13"/>`});
+  const ticks=months.map((m,i)=>`<text x="${x(i+.5)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${narrow?m[0]:m}</text>`).join('');
+  const grid=[.2,.4,.6,.8].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/>`).join('');
+  const yl=narrow?'':`<text x="0" y="${T+4}" font-size="12" fill="var(--mute)">more</text><text x="0" y="${H-B}" font-size="12" fill="var(--mute)">less</text>`;
+  /* callouts */
+  const c=(tx,ty,lx,ly,txt,col,anchor)=>`<line x1="${tx}" y1="${ty}" x2="${lx}" y2="${ly}" stroke="${col}" stroke-width="1"/><circle cx="${tx}" cy="${ty}" r="3" fill="${col}"/><text x="${lx+(anchor==='end'?-6:6)}" y="${ly+4}" font-size="${narrow?12:14}" fill="${col}" text-anchor="${anchor}" font-family="Instrument Sans,sans-serif" font-weight="600">${txt}</text>`;
+  const pk=5,pw=3.7,gt=7.3;
+  let calls=c(x(pk),y(today(pk)),x(pk)+(narrow?24:50),y(today(pk))-14,narrow?'Today':'Snowmelt peak today','var(--blue)','start');
+  calls+=c(x(pw),y(warm(pw)),x(pw)-(narrow?14:30),y(.86),W>900?'Earlier, smaller peak at +3 °C':'+3 °C','var(--red)','end');
+  const gy=(y(demand(gt))+y(warm(gt)))/2;
+  calls+=c(x(gt),gy,x(7.7),y(.08),narrow?'Gap':(W>760?'Security gap: storage, imports, flexibility':'Security gap'),'var(--ink)','end');
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=`${grid}<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>${gap}
+  <path d="${path(demand)}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path d="${path(today)}" fill="none" stroke="var(--blue)" stroke-width="2.6"/>
+  <path class="draw" d="${path(warm)}" fill="none" stroke="var(--red)" stroke-width="2.6"/>
+  ${ticks}${yl}${calls}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
