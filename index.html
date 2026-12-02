@@ -40,10 +40,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
 nav .me{font-family:Literata,serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;margin-left:auto}
 nav .links a{color:var(--ink);text-decoration:none;padding:8px 0}
 nav .links a:hover{color:var(--blue)}
-@media(max-width:700px){nav .links{gap:14px;font-size:14px}}
+@media(max-width:700px){nav .links{gap:8px;font-size:14px;margin-left:0;width:100%;justify-content:space-between}}
+@media(max-width:380px){nav .links{font-size:13px;gap:2px}}
 
 /* hero */
 .hero{padding-bottom:0}
@@ -69,6 +70,9 @@ nav .links a:hover{color:var(--blue)}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
 .svc article{padding:22px 0 18px;border-top:1px solid var(--rule)}
+.svc .pm{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,72px);border-top:2px solid var(--blue);padding-bottom:26px}
+.svc .pm ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:700px){.svc .pm{grid-template-columns:1fr}}
 .svc h3{margin-bottom:8px;display:flex;gap:12px;align-items:baseline}
 .svc h3 svg{flex:none;transform:translateY(3px)}
 .svc p{color:var(--mute);margin:0}
@@ -78,14 +82,13 @@ nav .links a:hover{color:var(--blue)}
 .notes .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:28px}
 .notes .head h2{margin:0}
 .notes .head p{margin:0;color:var(--mute)}
-.nl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .note{border-top:3px solid var(--c);padding-top:16px}
 .note .topic{font-size:14px;font-weight:600;color:var(--c);margin-bottom:8px}
 .note h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:10px}
 .note p{color:var(--mute)}
 .note ul{margin:0 0 14px;padding-left:18px;color:var(--mute)}
 .note .st{font-size:14px;color:var(--mute)}
-@media(max-width:1000px){.nl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.nl,.notes .head{grid-template-columns:1fr}}
 
 /* tool */
@@ -110,6 +113,7 @@ nav .links a:hover{color:var(--blue)}
 .tl h3{font-size:19px}
 .tl .org{color:var(--blue);font-weight:500;margin:2px 0 8px}
 .tl ul{margin:0;padding-left:18px;color:var(--mute)}
+.tl ul b{color:var(--ink);font-weight:600}
 .tl ul li{display:list-item;border:0;padding:0 0 4px}
 @media(max-width:520px){.tl li{grid-template-columns:1fr;gap:4px}}
 .side h3{font-size:19px;margin:0 0 10px}
@@ -148,7 +152,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="me" href="#top">Natalia Weber</a>
     <div class="links">
       <a href="#services">Services</a>
       <a href="#notes">Notes</a>
@@ -164,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="lede">
       <div>
-        <div class="who">Dr. Natalia de Assis Brasil Weber, energy engineer in Vienna</div>
+        <div class="who">Dr. Natalia de Assis Brasil Weber, energy engineer</div>
         <h1>Energy security in a changing climate</h1>
       </div>
       <div>
@@ -192,6 +195,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <h2 id="svc-h">How I can help</h2>
     <div class="svc">
+      <article class="pm">
+        <div>
+          <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="2" width="12" height="3" fill="var(--blue)"/><rect x="6" y="7" width="10" height="3" fill="var(--blue)"/><rect x="11" y="12" width="10" height="3" fill="var(--red)"/></svg>Project and programme management</h3>
+          <p>Planning and running energy projects and programmes from start to finish: scope, timelines, teams, budgets and stakeholders across countries. More than three years as project manager at GWNET and deputy project manager at AFRY.</p>
+        </div>
+        <ul>
+          <li>Coordinating multi-country analysis and modelling deliveries</li>
+          <li>Running recurring work cycles with clear trackers and handovers</li>
+          <li>Designing and managing international training and mentoring programmes</li>
+          <li>Bridging technical teams, clients and funders</li>
+        </ul>
+      </article>
       <article>
         <h3><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 12 C6 2,10 2,13 8 S19 14,21 4" fill="none" stroke="var(--red)" stroke-width="2"/></svg>Climate-adjusted generation and price risk</h3>
         <p>How warming shifts hydro inflows, wind and solar yields, thermal plant output and demand, and what that does to an asset's production and to wholesale power prices.</p>
@@ -243,6 +258,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </ul>
         <div class="st">Coming soon</div>
       </article>
+      <article class="note" style="--c:var(--red)">
+        <div class="topic">Energy security</div>
+        <h3>Energy security indicators, and the part each of us plays</h3>
+        <p>How countries measure energy security, and why households matter too:</p>
+        <ul>
+          <li>The main indicators: import dependence, diversity, reserve margins, prices</li>
+          <li>Choosing an electricity provider and tariff</li>
+          <li>Shifting and reducing consumption at peak times</li>
+          <li>Small actions that add up for the whole system</li>
+        </ul>
+        <div class="st">Coming soon</div>
+      </article>
       <article class="note" style="--c:var(--ink)">
         <div class="topic">Storage</div>
         <h3>Batteries and long-duration storage for a secure system</h3>
@@ -284,27 +311,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h2 id="exp-h">Experience</h2>
     <div class="cols">
       <ol class="tl">
-        <li><div class="yr">2026</div><div>
+        <li><div class="yr">2025 – now</div><div>
+          <h3>Independent Energy and Climate Consultant</h3>
+          <div class="org">Self-employed, Vienna</div>
+          <ul>
+            <li><b>OSCE (2025):</b> built national energy system models in MESSAGEix that bring climate impacts into long-term planning, including for Moldova, and trained national experts to use them</li>
+            <li><b>OSCE (2025):</b> estimated the financial impact of higher temperatures on thermal power plants with PyPSA</li>
+            <li><b>IES Abroad (2025 – now):</b> lecturer for the university course Designing the Sustainable City, on urban energy systems and climate-resilient development</li>
+            <li><b>GWNET (2025):</b> managed mentoring programmes for women in the energy sector</li>
+          </ul></div></li>
+        <li><div class="yr">Jan – Nov 2026</div><div>
           <h3>Energy Market Consultant and Deputy PM</h3>
           <div class="org">AFRY Management Consulting, Vienna</div>
           <ul>
             <li>Power market modelling (BID3) and quarterly market reporting for Central and South East Europe</li>
+            <li>Deputy project manager for the team's quarterly modelling and reporting cycle: planning, tracking and coordination with regional managers</li>
             <li>Deputy coordinator of a seven-country South East Europe delivery for an international infrastructure investor</li>
             <li>Built ERA5-based wind, hydro and demand profiles for market models in the Caucasus and Central Asia</li>
           </ul></div></li>
-        <li><div class="yr">2025</div><div>
-          <h3>Energy Modelling Consultant</h3>
-          <div class="org">OSCE, freelance</div>
-          <ul>
-            <li>National energy system models in MESSAGEix that bring climate impacts into long-term planning, including for Moldova</li>
-            <li>Estimated the financial impact of higher temperatures on thermal power plants with PyPSA</li>
-            <li>Trained national experts to use and extend the models</li>
-          </ul></div></li>
-        <li><div class="yr">2025 – now</div><div>
-          <h3>Lecturer, Designing the Sustainable City</h3>
-          <div class="org">IES Abroad Vienna</div>
-          <ul><li>University course on urban energy, housing and mobility, built around site visits across Vienna</li></ul></div></li>
-        <li><div class="yr">2023 – 2025</div><div>
+        <li><div class="yr">2023 – 2024</div><div>
           <h3>Project Manager</h3>
           <div class="org">Global Women's Network for the Energy Transition (GWNET)</div>
           <ul><li>Ran mentor training courses and mentoring programmes for women in energy</li></ul></div></li>
