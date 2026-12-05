@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy security indicators, and the part each of us plays</title>
+<meta name="description" content="What energy security means, the four dimensions used to measure it, how climate change is entering the picture, and what households can do. A note by Dr. Natalia Weber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a short research note, calm and precise, written for informed non-specialists.
+IDEA: a two-figure working paper: text column, numbered figures with source lines, references at the end.
+PICTURE: Fig. 1 import dependency across Europe; Fig. 2 India's peak demand per degree of warming.
+COLOUR and TYPE: same as the main site: white paper, ink, prussian blue, carmine. Literata + Instrument Sans.
+LAYOUT: one reading column of about 68 characters; figures run a little wider than the text.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#5a6170,#9aa3b2);
+--rule:light-dark(#dfe3ea,#262c36);--blue:light-dark(#0b4f8a,#6fa8dc);--red:light-dark(#c1121f,#ff6b6b);
+--track:light-dark(#eef2f7,#1a2029);--tint:light-dark(#f3f7fb,#151a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.01em;margin-bottom:18px}
+h2{font-size:clamp(23px,2.6vw,28px);margin:44px 0 12px}
+p{margin:0 0 1.05em}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+nav{border-bottom:1px solid var(--rule)}
+nav .in{max-width:1000px;margin:0 auto;padding:14px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--blue)}
+main{padding:clamp(32px,6vw,72px) max(5vw,16px) 40px}
+.col{max-width:700px;margin:0 auto}
+.wide{max-width:860px;margin:32px auto}
+.kicker{font-size:15px;font-weight:600;color:var(--red);margin-bottom:12px}
+.lede{font-size:clamp(18px,2vw,20px);color:var(--ink)}
+.by{font-size:15px;color:var(--mute);padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:22px 0 30px}
+.as{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:18px 0 8px}
+.as div{border-top:2px solid var(--c);padding:12px 0 14px}
+.as b{display:block;font-family:Literata,serif;font-size:20px;font-weight:600;color:var(--c)}
+.as span{display:block;color:var(--mute);font-size:15.5px;margin-top:2px}
+@media(max-width:600px){.as{grid-template-columns:1fr}}
+figure{margin:0;border-top:1.5px solid var(--ink);padding-top:12px}
+figcaption.t{font-family:Literata,serif;font-weight:600;font-size:19px;line-height:1.3;margin-bottom:4px}
+.sub{font-size:14.5px;color:var(--mute);margin-bottom:16px}
+.src{font-size:13.5px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.bars{display:grid;gap:3px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tr{position:relative;height:14px;background:var(--track);border-radius:2px}
+.row .b{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:2px}
+.row.hi .b{background:var(--red)}
+.row.hi .n,.row.hi .v{font-weight:600}
+.row.eu .b{background:var(--ink)}
+.row.eu .n,.row.eu .v{font-weight:600}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.gap{margin-top:12px}
+.grp{font-size:13.5px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.ref50{position:absolute;top:-3px;bottom:-3px;left:50%;border-left:1px dashed var(--mute);opacity:.6}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:var(--mute);margin-bottom:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);align-items:end;height:260px;padding:0 4px;border-bottom:1.5px solid var(--ink)}
+.cols .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.cols .num{font-family:Literata,serif;font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.1;margin-bottom:6px}
+.cols .num small{font-family:"Instrument Sans",sans-serif;font-size:14px;font-weight:500;color:var(--mute)}
+.cols .bar{background:var(--blue);border-radius:2px 2px 0 0}
+.cols .c.proj .bar{background:repeating-linear-gradient(135deg,var(--red) 0 6px,color-mix(in srgb,var(--red) 55%,transparent) 6px 12px)}
+.cols .c.proj .num{color:var(--red)}
+.xl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);padding:8px 4px 0;font-size:14px;text-align:center;color:var(--mute)}
+.xl b{display:block;color:var(--ink);font-weight:600}
+ul.do{list-style:none;padding:0;margin:14px 0 18px}
+ul.do li{padding:12px 0 12px 0;border-top:1px solid var(--rule)}
+ul.do li b{display:block;font-weight:600}
+ul.do li span{display:block;color:var(--mute);font-size:16px}
+ul.do li span.tag{display:inline-block;font-size:12.5px;margin-left:8px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.refs{background:var(--tint);padding:clamp(28px,5vw,56px) max(5vw,16px);margin-top:48px}
+.refs h2{margin-top:0}
+.refs ol{padding-left:22px;margin:0;font-size:15px;color:var(--mute)}
+.refs li{margin-bottom:10px}
+.refs a{overflow-wrap:anywhere}
+.end{max-width:700px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav><div class="in"><a href="index.html#notes">← All notes</a><a href="index.html">Natalia Weber, Energy Security Consulting</a></div></nav>
+
+<main>
+<article>
+<div class="col">
+  <div class="kicker">Energy security</div>
+  <h1>Energy security indicators, and the part each of us plays</h1>
+  <p class="lede">Energy security is usually discussed at the level of states, pipelines and grids. But it is measured with indicators, and several of those indicators move with choices that households make every day.</p>
+  <div class="by">Dr. Natalia Weber, December 2026, 6 min read</div>
+
+  <h2>One term, many definitions</h2>
+  <p>The International Energy Agency (IEA) gives the shortest and most quoted definition: energy security is <q>the uninterrupted availability of energy sources at an affordable price</q> [1]. The IEA also separates two time horizons. In the short term, the question is whether a system can react quickly to a sudden shock, such as a supply cut or a cold snap. In the long term, it is whether investment keeps pace with economic and environmental needs.</p>
+  <p>Beyond that, there is no single agreed definition. In their widely cited review, Kruyt and colleagues concluded that no indicator is ideal on its own, because energy security depends strongly on context, and that several indicators together give a fuller picture [2].</p>
+
+  <h2>The four dimensions</h2>
+  <p>The most common way to organise those indicators is the "four As", introduced by the Asia Pacific Energy Research Centre in 2007 [3] and used by Kruyt et al. to group long-term security-of-supply indicators [2]:</p>
+  <div class="as">
+    <div style="--c:var(--blue)"><b>Availability</b><span>Is there enough energy, physically? Reserves, domestic production, generation and storage capacity, reserve margins.</span></div>
+    <div style="--c:var(--blue)"><b>Accessibility</b><span>Can we reach it? Import dependence, diversity of suppliers and routes, the state of infrastructure, geopolitical risk.</span></div>
+    <div style="--c:var(--red)"><b>Affordability</b><span>Can people and businesses pay for it? Price levels, price volatility, the share of income spent on energy.</span></div>
+    <div style="--c:var(--red)"><b>Acceptability</b><span>Is it compatible with society and the environment? Emissions, local impacts, public support for technologies.</span></div>
+  </div>
+  <p>The framework has its critics. Cherp and Jewell argue that it does not answer three basic questions: security for whom, for which values, and from what threats [4]. Newer indices respond to this. The World Energy Council's Trilemma Index scores countries on security, equity and environmental sustainability [5]. The World Economic Forum's 2025 Energy Transition Index adds grid resilience and energy efficiency to its view of security, and found that security was the dimension that stagnated in 2025 [6].</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <figcaption class="t">Fig. 1. How much of each country's energy is imported, 2024</figcaption>
+    <div class="sub">Net imports as a share of gross available energy, all fuels. One accessibility indicator among many.</div>
+    <div class="key"><span><i style="background:var(--ink)"></i>EU average</span><span><i style="background:var(--red)"></i>Austria</span><span><i style="background:var(--blue)"></i>Other countries</span><span>Dashed line: 50%</span></div>
+    <div id="f1"></div>
+    <div class="src">Source: Eurostat, energy imports dependency (nrg_ind_id), 2024 [7]. Norway is a large net exporter and is not shown. Iceland (17%) is omitted for space. Values rounded.</div>
+  </figure>
+</div>
+
+<div class="col">
+  <p>Fig. 1 shows why context matters. The EU as a whole imported 57% of its energy in 2024 [7]. Small island states like Malta and Cyprus import almost everything, while Estonia, with its domestic oil shale and growing renewables, imports very little. Austria sits close to the EU average. But a single number hides a lot: it says nothing about how many suppliers a country relies on, how flexible its power system is, or how its supply will behave in a hotter, drier year.</p>
+
+  <h2>Climate change is now an energy security issue</h2>
+  <p>Classic indicators were designed around fuel supply. Climate change adds risk on both sides of the balance. On the supply side, droughts reduce hydropower and warm rivers limit the cooling of thermal and nuclear plants. On the demand side, heatwaves push up electricity use for cooling, exactly when the system is under stress.</p>
+  <p>India shows the scale of this. The IEA found that each additional 1 °C of outdoor temperature added over 7 GW to India's peak electricity demand in 2024, up from around 4 GW in 2019 [8]. Without further efficiency action, that could reach 12 GW per degree by 2030 [9]. Europe is not immune: during the early summer heatwaves of 2025, France's evening peak was 25% above its off-season average, even though few French homes have air conditioning [9].</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <figcaption class="t">Fig. 2. Extra peak electricity demand in India for each 1 °C of warmer weather</figcaption>
+    <div class="sub">Gigawatts of additional peak load per degree Celsius of outdoor temperature.</div>
+    <div class="cols" role="img" aria-label="India: about 4 GW per degree in 2019, over 7 GW in 2024, up to 12 GW per degree by 2030 without further efficiency action.">
+      <div class="c"><div class="num">~4 <small>GW</small></div><div class="bar" style="height:30%"></div></div>
+      <div class="c"><div class="num">7+ <small>GW</small></div><div class="bar" style="height:53%"></div></div>
+      <div class="c proj"><div class="num">up to 12 <small>GW</small></div><div class="bar" style="height:90%"></div></div>
+    </div>
+    <div class="xl"><span><b>2019</b>observed</span><span><b>2024</b>observed</span><span><b>2030</b>without more efficiency</span></div>
+    <div class="src">Source: IEA, Energy Efficiency 2024 [8] and IEA commentary "Staying cool without overheating the energy system", 2025 [9]. Redrawn from figures in the text; see also the IEA chart on avoided peak load from efficient air conditioners [10]. Licence: CC BY 4.0.</div>
+  </figure>
+</div>
+
+<div class="col">
+  <p>The IEA's point is that efficiency is a security measure too. If all new air conditioners sold in India up to 2030 were highly efficient, the increase in peak load could be about 20% lower, reducing the risk of blackouts during heatwaves [1, 10]. That is where households come in.</p>
+
+  <h2>The part each of us plays</h2>
+  <p>Households cannot build pipelines, but every one of the four dimensions has a household version. Across millions of homes, small choices become a measurable part of the system.</p>
+  <ul class="do">
+    <li><b>Know your own consumption <span class="tag" style="--c:var(--blue)">Availability</span></b><span>If you have a smart meter, your network operator's online portal shows your use in 15-minute steps. Most people are surprised by their baseload: what runs day and night.</span></li>
+    <li><b>Move flexible use away from the evening peak <span class="tag" style="--c:var(--blue)">Availability</span></b><span>Washing machines, dishwashers and car charging can usually run at midday or overnight. Lower peaks mean less need for the most expensive, often fossil, power plants.</span></li>
+    <li><b>Compare your supplier and tariff <span class="tag" style="--c:var(--red)">Affordability</span></b><span>In Austria, E-Control's free tariff calculator compares all offers for your postcode and consumption [11]. If you can shift use, a dynamic tariff that follows hourly market prices may pay off.</span></li>
+    <li><b>Look at where your electricity comes from <span class="tag" style="--c:var(--red)">Acceptability</span></b><span>Your bill shows your supplier's electricity mix. Choosing a supplier with a renewable mix is a direct vote for the system you want.</span></li>
+    <li><b>Cool and heat efficiently <span class="tag" style="--c:var(--blue)">Accessibility</span></b><span>Efficient appliances, a slightly higher air-conditioner setpoint, or fans used together with air conditioning cut demand at the moments that matter most [9].</span></li>
+    <li><b>Join or start an energy community</b><span>Renewable energy communities let neighbours share locally produced electricity. They spread benefits locally and reduce exposure to distant supply chains.</span></li>
+  </ul>
+  <p>None of this replaces policy, investment or diversification at national level. But energy security indicators are, in the end, averages of what millions of people and firms do. When households understand their consumption and act on it, the numbers in Fig. 1 and Fig. 2 move.</p>
+  <p>In a coming note, I will show how to read your own smart meter data, including how AI tools can help.</p>
+</div>
+</article>
+</main>
+
+<section class="refs" aria-labelledby="refs-h">
+  <div class="col">
+    <h2 id="refs-h">References</h2>
+    <ol>
+      <li>IEA. Energy security. <a href="https://www.iea.org/about/energy-security">iea.org/about/energy-security</a>, and <a href="https://www.iea.org/reports/energy-security">iea.org/reports/energy-security</a></li>
+      <li>Kruyt, B., van Vuuren, D.P., de Vries, H.J.M., Groenenberg, H. (2009). Indicators for energy security. <i>Energy Policy</i> 37(6), 2166–2181. <a href="https://doi.org/10.1016/j.enpol.2009.02.006">doi.org/10.1016/j.enpol.2009.02.006</a></li>
+      <li>Asia Pacific Energy Research Centre (APERC) (2007). <i>A Quest for Energy Security in the 21st Century.</i> Tokyo: APERC.</li>
+      <li>Cherp, A., Jewell, J. (2014). The concept of energy security: Beyond the four As. <i>Energy Policy</i> 75, 415–421. <a href="https://doi.org/10.1016/j.enpol.2014.09.005">doi.org/10.1016/j.enpol.2014.09.005</a></li>
+      <li>World Energy Council. World Energy Trilemma Index. <a href="https://trilemma.worldenergy.org">trilemma.worldenergy.org</a></li>
+      <li>World Economic Forum (2025). Fostering Effective Energy Transition 2025. <a href="https://www.weforum.org/publications/fostering-effective-energy-transition-2025/">weforum.org</a></li>
+      <li>Eurostat. Energy imports dependency (nrg_ind_id), 2024 data. <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table">ec.europa.eu/eurostat</a></li>
+      <li>IEA (2024). Energy Efficiency 2024: How can energy efficiency alleviate rising heatwave-driven electricity demand? <a href="https://www.iea.org/reports/energy-efficiency-2024/how-can-energy-efficiency-alleviate-rising-heatwave-driven-electricity-demand">iea.org</a></li>
+      <li>IEA (2025). Staying cool without overheating the energy system. <a href="https://www.iea.org/commentaries/staying-cool-without-overheating-the-energy-system">iea.org</a>. Licence: CC BY 4.0</li>
+      <li>IEA (2025). Additional peak load caused by an outdoor temperature increase of 1 °C and avoided peak load due to higher efficiency ACs sales in India, 2019–2030. <a href="https://www.iea.org/data-and-statistics/charts/additional-peak-load-caused-by-an-outdoor-temperature-increase-of-1-c-and-avoided-peak-load-due-to-higher-efficiency-acs-sales-in-india-2019-2030">iea.org</a></li>
+      <li>E-Control. Tarifkalkulator. <a href="https://www.e-control.at/tarifkalkulator">e-control.at/tarifkalkulator</a></li>
+    </ol>
+  </div>
+</section>
+<div class="end">Questions or comments? <a href="mailto:weber.nati@gmail.com">weber.nati@gmail.com</a>, or on <a href="https://www.linkedin.com/in/natalia-ab-weber/">LinkedIn</a></div>
+
+<script>
+{
+const eu=[["Malta",98.4],["Luxembourg",91.0],["Cyprus",87.7],["Ireland",79.5],["Greece",77.7],["Belgium",75.4],["Italy",73.9],["Netherlands",70.6],["Spain",68.9],["Germany",66.8],["Lithuania",66.0],["Portugal",64.5],["Croatia",59.9],["Slovakia",53.5],["Austria",53.3],["Hungary",48.9],["Slovenia",46.4],["Poland",45.7],["Bulgaria",41.9],["France",41.7],["Czechia",39.3],["Denmark",38.2],["Finland",33.0],["Romania",30.4],["Latvia",29.3],["Sweden",26.5],["Estonia",4.6]];
+const nb=[["Moldova",79.3],["Georgia",78.5],["Türkiye",68.1],["North Macedonia",64.8],["Serbia",40.8],["Montenegro",32.6],["Bosnia and Herz.",27.8],["Albania",27.1]];
+const row=(n,v,cls)=>`<div class="row ${cls||''}"><span class="n" title="${n}">${n}</span><span class="tr"><span class="ref50"></span><span class="b" style="width:${v}%"></span></span><span class="v">${Math.round(v)}%</span></div>`;
+let h='<div class="bars">'+row('EU average',57.3,'eu')+'</div><div class="grp">EU member states</div><div class="bars">'+eu.map(([n,v])=>row(n,v,n==='Austria'?'hi':'')).join('')+'</div><div class="grp">Candidate and neighbouring countries</div><div class="bars">'+nb.map(([n,v])=>row(n,v)).join('')+'</div>';
+document.getElementById('f1').innerHTML=h;
+}
+</script>
+</body>
+</html>
