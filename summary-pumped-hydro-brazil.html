@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In 5 minutes: seasonal pumped hydro and climate change in Brazil</title>
+<meta name="description" content="A 5-minute visual summary of Weber et al. (2024), Journal of Energy Storage: how seasonal pumped hydropower storage can keep Brazil's electricity renewable as the climate changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: the author explaining her own paper to a curious reader, in five minutes.
+IDEA: a graphical abstract: the study as a flow, then the results as a few large numbers and two small figures.
+PICTURE: a four-step method strip and a "with vs without storage" comparison.
+COLOUR and TYPE: as the main site: white, ink, prussian blue (water, storage), carmine (climate, emissions). Literata + Instrument Sans.
+LAYOUT: one reading column; visual blocks run wider.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#5a6170,#9aa3b2);
+--rule:light-dark(#dfe3ea,#262c36);--blue:light-dark(#0b4f8a,#6fa8dc);--red:light-dark(#c1121f,#ff6b6b);
+--track:light-dark(#eef2f7,#1a2029);--tint:light-dark(#f3f7fb,#151a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.01em;margin-bottom:18px}
+h2{font-size:clamp(23px,2.6vw,28px);margin:44px 0 12px}
+p{margin:0 0 1.05em}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+nav{border-bottom:1px solid var(--rule)}
+nav .in{max-width:1000px;margin:0 auto;padding:14px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--blue)}
+main{padding:clamp(32px,6vw,72px) max(5vw,16px) 40px}
+.col{max-width:700px;margin:0 auto}
+.wide{max-width:940px;margin:34px auto}
+.kicker{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:12px}
+.lede{font-size:clamp(18px,2vw,20px)}
+.cite{font-size:15px;color:var(--mute);padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:22px 0 30px}
+.cite a{font-weight:600}
+.lbl{font-family:Literata,serif;font-weight:600;font-size:19px;line-height:1.3;border-top:1.5px solid var(--ink);padding-top:12px;margin-bottom:14px}
+/* method flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.step{position:relative;padding:16px 22px 16px 16px;background:var(--tint);border-left:3px solid var(--c)}
+.step+.step{margin-left:10px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:14px;transform:translateY(-50%) rotate(45deg);border-top:2px solid var(--mute);border-right:2px solid var(--mute);z-index:1}
+.step b{display:block;font-family:Literata,serif;font-size:18px;color:var(--c);margin-bottom:4px}
+.step span{display:block;font-size:14.5px;color:var(--mute);line-height:1.5}
+@media(max-width:780px){.flow{grid-template-columns:1fr}.step+.step{margin:12px 0 0}.step:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-12px;transform:rotate(135deg)}}
+/* big numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,32px)}
+.num{border-top:3px solid var(--c);padding-top:12px}
+.num b{display:block;font-family:Literata,serif;font-size:clamp(30px,4vw,42px);line-height:1.05;color:var(--c);font-weight:600}
+.num span{display:block;font-size:14.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+@media(max-width:780px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* comparison bars */
+.cmp{display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:11em minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}
+.cr .tr{height:22px;background:var(--track);border-radius:2px;position:relative}
+.cr .b{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--c)}
+.cr .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.cr{grid-template-columns:1fr 4.4em}.cr .n{grid-column:1/-1}}
+.src{font-size:13.5px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--mute);font-size:14px}
+ul.pts{padding-left:20px;margin:0 0 1em}
+ul.pts li{margin-bottom:8px}
+.box{background:var(--tint);padding:18px 22px;border-left:3px solid var(--mute);margin:12px 0 0}
+.box p:last-child{margin:0}
+.end{max-width:700px;margin:0 auto;padding:8px max(5vw,16px) 56px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:3px;font-weight:600;text-decoration:none;background:var(--blue);color:var(--bg)}
+</style>
+</head>
+<body>
+<nav><div class="in"><a href="index.html#papers">← All papers</a><a href="index.html">Natalia Weber, Energy Security Consulting</a></div></nav>
+
+<main>
+<article>
+<div class="col">
+  <div class="kicker">Research in 5 minutes</div>
+  <h1>Can seasonal pumped hydro keep Brazil's electricity renewable as the climate changes?</h1>
+  <p class="lede">Brazil runs on water, wind and sun, which makes it clean, and also exposed to climate change. We tested whether storing water across seasons could close the gaps.</p>
+  <div class="cite">Weber, N. de A. B., Hunt, J., Zakeri, B., Smith Schneider, P., Asfor Parente, F. S., Delavald Marques, A., Olímpio Pereira Junior, A. (2024). Seasonal pumped hydropower storage role in responding to climate change impacts on the Brazilian electrical sector. <i>Journal of Energy Storage</i> 87, 111249. <a href="https://doi.org/10.1016/j.est.2024.111249">Open access full paper</a></div>
+
+  <h2>The problem</h2>
+  <p>Most of Brazil's electricity comes from renewables, mainly hydropower. That is a strength, but it ties the power system to the weather. Climate studies point to less water in most hydro basins, while wind gets stronger in the Northeast and South and sunshine increases in most regions. Demand also rises with temperature.</p>
+  <p>The result is a growing seasonal mismatch: plenty of wind in one season, water in another, and demand that does not wait for either. Seasonal pumped hydropower storage (SPHS) pumps water uphill when energy is abundant and releases it months later, when it is scarce. Could it keep the system renewable, and at what cost?</p>
+</div>
+
+<div class="wide">
+  <div class="lbl">How the study works</div>
+  <div class="flow">
+    <div class="step" style="--c:var(--red)"><b>1. Climate</b><span>A regional climate model (RCA4, driven by HadGEM2-ES) at about 50 km resolution gives rain, wind and sunshine from 1971 to 2099, for three scenarios: RCP 2.6, 4.5 and 8.5.</span></div>
+    <div class="step" style="--c:var(--red)"><b>2. Resources</b><span>Weather becomes energy: three wind farms, four solar sites, and 123 hydro plants grouped into 12 equivalent reservoirs.</span></div>
+    <div class="step" style="--c:var(--blue)"><b>3. Power system</b><span>A least-cost MESSAGEix model of Brazil's four grid regions plans the system from 2019 to 2099. Each decade uses its most variable year, a deliberately cautious choice.</span></div>
+    <div class="step" style="--c:var(--blue)"><b>4. Compare</b><span>Every climate scenario is run twice: with and without the option to build seasonal pumped storage.</span></div>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="lbl">What we found, in four numbers</div>
+  <div class="nums">
+    <div class="num" style="--c:var(--blue)"><b>up to 100%</b><span>renewable electricity by 2100 with seasonal storage, against 64% without it (87% today)</span></div>
+    <div class="num" style="--c:var(--red)"><b>up to 68%</b><span>lower CO₂ emissions in scenarios with seasonal storage</span></div>
+    <div class="num" style="--c:var(--blue)"><b>60–76 GW</b><span>of seasonal pumped storage built by the model, depending on the climate scenario</span></div>
+    <div class="num" style="--c:var(--ink)"><b>~16%</b><span>higher total system cost on average: the price of the extra security</span></div>
+  </div>
+</div>
+
+<div class="wide two">
+  <figure style="margin:0">
+    <div class="lbl">Renewable share of electricity in 2100</div>
+    <div class="cmp">
+      <div class="cr"><span class="n">Today (historical)</span><span class="tr"><span class="b" style="width:87%;--c:var(--mute)"></span></span><span class="v">87%</span></div>
+      <div class="cr"><span class="n">2100 without storage</span><span class="tr"><span class="b" style="width:64%;--c:var(--red)"></span></span><span class="v">64%</span></div>
+      <div class="cr"><span class="n">2100 with storage</span><span class="tr"><span class="b" style="width:100%;--c:var(--blue)"></span></span><span class="v">100%</span></div>
+    </div>
+    <div class="src">100% is reached in the RCP 2.6 scenario; under RCP 4.5 and 8.5 some natural gas remains (6.0% and 6.9% of generation).</div>
+  </figure>
+  <figure style="margin:0">
+    <div class="lbl">Seasonal pumped storage built by 2100</div>
+    <div class="cmp">
+      <div class="cr"><span class="n">RCP 2.6 (low warming)</span><span class="tr"><span class="b" style="width:78.6%;--c:var(--blue)"></span></span><span class="v">59.7 GW</span></div>
+      <div class="cr"><span class="n">RCP 4.5 (middle)</span><span class="tr"><span class="b" style="width:100%;--c:var(--blue)"></span></span><span class="v">76.0 GW</span></div>
+      <div class="cr"><span class="n">RCP 8.5 (high warming)</span><span class="tr"><span class="b" style="width:83.4%;--c:var(--blue)"></span></span><span class="v">63.4 GW</span></div>
+    </div>
+    <div class="src">The Southeast/Midwest region needs the most. The Northeast needs 10 GW in every scenario.</div>
+  </figure>
+</div>
+
+<div class="wide">
+  <div class="lbl">Where Brazil's electricity comes from in 2100, with seasonal storage</div>
+  <table>
+    <thead><tr><th>Share of generation</th><th>RCP 2.6</th><th>RCP 4.5</th><th>RCP 8.5</th></tr></thead>
+    <tbody>
+      <tr><td>Offshore wind</td><td>47.3%</td><td>47.0%</td><td>38.6%</td></tr>
+      <tr><td>Seasonal pumped storage</td><td>3.9%</td><td>3.1%</td><td>4.0%</td></tr>
+      <tr><td>Natural gas</td><td>0%</td><td>6.0%</td><td>6.9%</td></tr>
+    </tbody>
+  </table>
+  <div class="src">Selected rows; other sources make up the rest. Source: Weber et al. (2024), Table 8.</div>
+</div>
+
+<div class="col">
+  <h2>What it means</h2>
+  <ul class="pts">
+    <li><b>Storage unlocks offshore wind.</b> Offshore wind becomes the largest source by 2100, but it is strongly seasonal. Seasonal storage is what makes that much wind usable all year.</li>
+    <li><b>Start in the Northeast.</b> Its seasonal storage is needed in every scenario, which makes it the most robust first investment.</li>
+    <li><b>Security has a price.</b> A system with seasonal storage costs about 16% more on average, but it stays renewable and avoids rising emissions after 2060.</li>
+    <li><b>The lesson travels.</b> Any power system that depends on water, wind or sun needs to plan storage with future climate, not past weather. The same approach can be applied in Europe, Central Asia or anywhere hydropower matters.</li>
+  </ul>
+
+  <h2>What to keep in mind</h2>
+  <div class="box">
+    <p>The results come from one regional climate model paired with one global model, so they show plausible trends rather than precise forecasts. Each decade uses its most variable year, which tests the system under stress rather than on average. Technology costs are held at today's levels to 2100.</p>
+  </div>
+</div>
+</article>
+</main>
+
+<div class="end">
+  <p>Want to know what this kind of analysis could show for your system or portfolio? <a href="mailto:weber.nati@gmail.com">weber.nati@gmail.com</a></p>
+  <a class="btn" href="https://doi.org/10.1016/j.est.2024.111249">Read the full paper</a>
+</div>
+</body>
+</html>

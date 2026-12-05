@@ -134,6 +134,8 @@ nav .links a:hover{color:var(--blue)}
 .pub .t{font-family:Literata,serif;font-size:18.5px;line-height:1.35;font-weight:500}
 .pub .m{color:var(--mute);font-size:15px;margin-top:4px}
 .pub .m a{font-weight:500}
+.pub .sum{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 14px;border:1.5px solid var(--blue);border-radius:3px;font-weight:600;font-size:15px;text-decoration:none}
+.pub .sum:hover{background:var(--blue);color:var(--bg)}
 @media(max-width:520px){.pub li{grid-template-columns:1fr;gap:2px}}
 
 /* contact */
@@ -235,6 +237,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
     <div class="nl">
       <article class="note" style="--c:var(--red)">
+        <div class="topic">Energy security</div>
+        <h3><a href="energy-security.html" style="color:inherit;text-decoration:none">Energy security indicators, and the part each of us plays</a></h3>
+        <p>How countries measure energy security, and why households matter too:</p>
+        <ul>
+          <li>The main indicators: import dependence, diversity, reserve margins, prices</li>
+          <li>Choosing an electricity provider and tariff</li>
+          <li>Shifting and reducing consumption at peak times</li>
+          <li>Small actions that add up for the whole system</li>
+        </ul>
+        <div class="st"><a href="energy-security.html">Read the note</a>, December 2026</div>
+      </article>
+      <article class="note" style="--c:var(--red)">
         <div class="topic">Climate and power prices</div>
         <h3>How a warmer climate shows up in electricity prices</h3>
         <p>The physical channels that move wholesale prices, and which ones matter most for each kind of market:</p>
@@ -255,18 +269,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <li>Writing and reviewing modelling scripts</li>
           <li>Scanning literature and regulation</li>
           <li>Checks that keep results trustworthy</li>
-        </ul>
-        <div class="st">Coming soon</div>
-      </article>
-      <article class="note" style="--c:var(--red)">
-        <div class="topic">Energy security</div>
-        <h3>Energy security indicators, and the part each of us plays</h3>
-        <p>How countries measure energy security, and why households matter too:</p>
-        <ul>
-          <li>The main indicators: import dependence, diversity, reserve margins, prices</li>
-          <li>Choosing an electricity provider and tariff</li>
-          <li>Shifting and reducing consumption at peak times</li>
-          <li>Small actions that add up for the whole system</li>
         </ul>
         <div class="st">Coming soon</div>
       </article>
@@ -409,12 +411,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const pubs=[
- {y:2024,t:"Seasonal pumped hydropower storage role in responding to climate change impacts on the Brazilian electrical sector",m:"Weber, Hunt, Zakeri et al. Journal of Energy Storage 87, 111249. Open access.",u:"https://doi.org/10.1016/j.est.2024.111249",l:"Read the paper"},
+ {y:2024,t:"Seasonal pumped hydropower storage role in responding to climate change impacts on the Brazilian electrical sector",m:"Weber, Hunt, Zakeri et al. Journal of Energy Storage 87, 111249. Open access.",u:"https://doi.org/10.1016/j.est.2024.111249",l:"Read the paper",s:"summary-pumped-hydro-brazil.html"},
  {y:2023,t:"Decarbonization scenarios assessment under local renewable energy communities: Kökar Island",m:"International Conference on the European Energy Market (EEM), IEEE.",u:"",l:""},
  {y:2021,t:"Long-term energy storage assessment to adapt to climate change: study case of Brazil",m:"IIASA Young Scientists Summer Program report.",u:"https://pure.iiasa.ac.at/17483",l:"Read the report"},
  {y:"In press",t:"Deep seawater cooling and desalination",m:"Sustainable Cities and Society.",u:"",l:""}
 ];
-document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><div class="y">${esc(p.y)}</div><div><div class="t">${esc(p.t)}</div><div class="m">${esc(p.m)}${p.u?` <a href="${esc(p.u)}">${esc(p.l)}</a>`:''}</div></div></li>`).join('');
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><div class="y">${esc(p.y)}</div><div><div class="t">${esc(p.t)}</div><div class="m">${esc(p.m)}${p.u?` <a href="${esc(p.u)}">${esc(p.l)}</a>`:''}</div>${p.s?`<a class="sum" href="${esc(p.s)}">Read the 5-minute visual summary</a>`:''}</div></li>`).join('');
 
 const langs=[["Portuguese","Native",100],["English","C2",95],["German","B1",55],["Spanish","Basic",30]];
 document.getElementById('langs').innerHTML=langs.map(([n,l,w])=>`<div class="lang"><span>${n}</span><span class="bar"><i style="width:${w}%"></i></span><span class="lv">${l}</span></div>`).join('');
